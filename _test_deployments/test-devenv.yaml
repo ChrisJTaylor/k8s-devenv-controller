@@ -1,0 +1,8 @@
+# test-devenv.yaml
+apiVersion: dev.machinology.dev/v1alpha1
+kind: DevEnvironment
+metadata:
+  name: mach-testing-library
+  namespace: default
+spec:
+  repository: "git+https://github.com/machinology/mach-testing-dotnet"

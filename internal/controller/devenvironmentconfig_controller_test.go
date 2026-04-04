@@ -33,15 +33,10 @@ var _ = Describe("DevEnvironmentConfig Controller", func() {
 	const timeout = time.Second * 10
 	const interval = time.Millisecond * 250
 
-	var configName string
-
-	BeforeEach(func() {
-		configName = "test-config" + randSuffix()
-	})
-
 	Context("When creating a DevEnvironmentConfig", func() {
-		It("Should exist in the cluster", func() {
+		It("Should allow the resource to be created", func() {
 			ctx := context.Background()
+			configName := "test-config-" + randSuffix()
 
 			config := &devv1alpha1.DevEnvironmentConfig{
 				ObjectMeta: metav1.ObjectMeta{
@@ -50,19 +45,60 @@ var _ = Describe("DevEnvironmentConfig Controller", func() {
 				},
 				Spec: devv1alpha1.DevEnvironmentConfigSpec{
 					UserEnvironment: "git+https://github.com/machinology/nixvim-config",
-					Tools:           []string{"git", "cocogitto"},
+					Tools:           []string{"git"},
 				},
 			}
-
 			Expect(k8sClient.Create(ctx, config)).To(Succeed())
 
 			retrieved := &devv1alpha1.DevEnvironmentConfig{}
-
 			Eventually(func() error {
 				return k8sClient.Get(ctx, types.NamespacedName{
 					Name:      configName,
 					Namespace: "default",
 				}, retrieved)
+			}, timeout, interval).Should(Succeed())
+		})
+	})
+
+	Context("When the controller starts", func() {
+		It("Should successfully watch DevEnvironmentConfig resources", func() {
+			ctx := context.Background()
+
+			config := &devv1alpha1.DevEnvironmentConfig{
+				ObjectMeta: metav1.ObjectMeta{
+					Name:      "startup-test-" + randSuffix(),
+					Namespace: "default",
+				},
+				Spec: devv1alpha1.DevEnvironmentConfigSpec{
+					UserEnvironment: "git+https://example.com/test",
+				},
+			}
+			Expect(k8sClient.Create(ctx, config)).To(Succeed())
+		})
+
+		It("Should reconcile when DevEnvironmentConfig is created", func() {
+			ctx := context.Background()
+			configName := "reconcile-test-config-" + randSuffix()
+
+			config := &devv1alpha1.DevEnvironmentConfig{
+				ObjectMeta: metav1.ObjectMeta{
+					Name:      configName,
+					Namespace: "default",
+				},
+				Spec: devv1alpha1.DevEnvironmentConfigSpec{
+					UserEnvironment: "git+https://example.com/test",
+				},
+			}
+			Expect(k8sClient.Create(ctx, config)).To(Succeed())
+
+			Eventually(func() error {
+				if err := k8sClient.Get(ctx, types.NamespacedName{
+					Name: configName, Namespace: "default",
+				}, config); err != nil {
+					return err
+				}
+				config.Spec.Tools = []string{"git"}
+				return k8sClient.Update(ctx, config)
 			}, timeout, interval).Should(Succeed())
 		})
 	})

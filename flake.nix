@@ -40,12 +40,14 @@
             just
             watchexec
             docker
+            air # hot reload for go apps
           ];
 
           shellHook = ''
             echo "DevEnvironment Controller Development Shell"
             echo "Go version: $(go version)"
             echo "Kubebuilder version: $(kubebuilder version)"
+            echo ""
 
             # Setup envtest automatically
             export KUBEBUILDER_ASSETS=$(setup-envtest use -p path --use-env)

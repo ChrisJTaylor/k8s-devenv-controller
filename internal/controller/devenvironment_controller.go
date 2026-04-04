@@ -41,6 +41,11 @@ type DevEnvironmentReconciler struct {
 // +kubebuilder:rbac:groups=dev.machinology.dev,resources=devenvironments,verbs=get;list;watch;create;update;patch;delete
 // +kubebuilder:rbac:groups=dev.machinology.dev,resources=devenvironments/status,verbs=get;update;patch
 // +kubebuilder:rbac:groups=dev.machinology.dev,resources=devenvironments/finalizers,verbs=update
+// +kubebuilder:rbac:groups=dev.machinology.dev,resources=devenvironments,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=dev.machinology.dev,resources=devenvironments/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=dev.machinology.dev,resources=devenvironments/finalizers,verbs=update
+// +kubebuilder:rbac:groups="",resources=pods,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=dev.machinology.dev,resources=devenvironmentconfigs,verbs=get;list;watch
 
 // Reconcile is part of the main kubernetes reconciliation loop which aims to
 // move the current state of the cluster closer to the desired state.

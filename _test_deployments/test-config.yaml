@@ -1,0 +1,11 @@
+# test-config.yaml
+apiVersion: dev.machinology.dev/v1alpha1
+kind: DevEnvironmentConfig
+metadata:
+  name: cluster-defaults
+  namespace: default
+spec:
+  userEnvironment: "git+https://git.machinology.local/nixvim-config"
+  tools:
+    - git
+    - cocogitto
