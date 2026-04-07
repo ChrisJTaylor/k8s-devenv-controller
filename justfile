@@ -40,8 +40,8 @@ install-resources:
 
 # deploy controller
 [group("k8s")]
-deploy-controller tag="latest":
-  make deploy IMG={{registry}}/$(basename "$(pwd)"):{{tag}}
+deploy-controller image_name tag="latest":
+  make deploy IMG={{image_name}}:{{tag}}
 
 
 # test e2e
@@ -182,18 +182,18 @@ vet:
 
 # build docker image
 [group("container")]
-build-image tag="latest":
-  make docker-build IMG={{registry}}/$(basename "$(pwd)"):{{tag}}
+build-image image_name tag="latest":
+  make docker-build IMG={{image_name}}:{{tag}}
 
 # push docker image
 [group("container")]
-push-image tag="latest":
-  docker push {{registry}}/$(basename "$(pwd)"):{{tag}}
+push-image image_name tag="latest":
+  docker push {{registry}}/{{image_name}}:{{tag}}
 
 # list published images
 [group("container")]
-list-images:
-  curl http://{{registry}}/v2/$(basename "$(pwd)")/tags/list
+list-images image_name:
+  curl http://{{registry}}/v2/{{image_name}}/tags/list
 
 
 # generate and create manifests
